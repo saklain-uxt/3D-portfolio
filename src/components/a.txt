@@ -1,0 +1,66 @@
+import React, { useRef,useEffect } from 'react'
+import { useGLTF, useAnimations,Float } from '@react-three/drei'
+
+const Model=(props)=> {
+    const group = useRef()
+    const { nodes, materials, animations } = useGLTF('/models/github_kitten.glb')
+    const { actions,names } = useAnimations(animations, group)
+
+    useEffect(() => {
+        if (actions && actions[names[0]]) {
+            // Play the first animation (for example, Idle)
+            actions[names[0]].reset().fadeIn(0.5).play()
+        }
+
+        // optional cleanup: stop animation when component unmounts
+        return () => actions[names[0]]?.fadeOut(0.5)
+    }, [actions, names])
+    return (
+        <Float floatIntensity={5}  floatingRange={2} ref={group} {...props} dispose={null}>
+            <group name="Sketchfab_Scene">
+                <group name="Sketchfab_model" rotation={[-Math.PI / 2, 0, 0]} scale={2.891}>
+                    <group name="root">
+                        <group name="GLTF_SceneRootNode" rotation={[Math.PI / 2, 0, 0]}>
+                            <group name="world_1" position={[0, 0.402, 0]} rotation={[-Math.PI, 0, -Math.PI]}>
+                                <group name="geometry_0_0">
+                                    <mesh
+                                        name="Object_5"
+                                        castShadow
+                                        receiveShadow
+                                        geometry={nodes.Object_5.geometry}
+                                        material={materials.Material_0}
+                                    />
+                                </group>
+                            </group>
+                            <group name="Armature001_17" position={[0, 0.281, -0.055]} scale={0.088}>
+                                <group name="GLTF_created_0">
+                                    <primitive object={nodes.GLTF_created_0_rootJoint} />
+                                    <skinnedMesh
+                                        name="Object_10"
+                                        geometry={nodes.Object_10.geometry}
+                                        material={materials['Material.004']}
+                                        skeleton={nodes.Object_10.skeleton}
+                                    />
+                                    <group name="Cylinder_16" />
+                                </group>
+                            </group>
+                            <group
+                                name="Armature_20"
+                                position={[0, 0.489, 0.007]}
+                                rotation={[Math.PI / 2, 0, Math.PI]}
+                                scale={0.18}>
+                                <group name="GLTF_created_1">
+                                    <primitive object={nodes.GLTF_created_1_rootJoint} />
+                                </group>
+                            </group>
+                        </group>
+                    </group>
+                </group>
+            </group>
+        </Float>
+    )
+}
+
+useGLTF.preload('/models/github_kitten.glb')
+
+export default Model
